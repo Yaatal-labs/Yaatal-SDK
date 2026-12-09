@@ -1,13 +1,12 @@
 {
   "$comment": "Single source of the umbrella brand, in Gloop's design-system token names (founder 12-09: Gloop system + Kairmel crimson / Boo palette). Kairmel, the Kairmel shell and Gloop read this. Rebrand = edit this file, run `npm run brand`, bump the pin.",
   "name": "Kairmel",
-  "mascot": "Boo",
   "domains": {
     "site": "kairmel.com",
     "api": "api.kairmel.com",
-    "comma": "comma.kairmel.com",
-    "commaApi": "comma-api.kairmel.com",
-    "commaAdmin": "comma-admin.kairmel.com"
+    "teams": "boo.kairmel.com",
+    "teamsApi": "boo-api.kairmel.com",
+    "teamsAdmin": "boo-admin.kairmel.com"
   },
   "fonts": {
     "display": "\"Geist Variable\",\"Geist\",system-ui,-apple-system,\"Segoe UI\",sans-serif",
@@ -68,5 +67,15 @@
     "r-lg": "28px",
     "shadow": "0 1px 2px rgb(26 21 20 / .04),0 8px 24px -12px rgb(26 21 20 / .12)",
     "ease": "cubic-bezier(.2,.7,.1,1)"
+  },
+  "agents": {
+    "brand": "Boo",
+    "addons": {
+      "receptionist": "Boo Receptionist",
+      "social": "Boo Social",
+      "live": "Boo Live",
+      "teams": "Boo Teams"
+    },
+    "$comment": "Founder 12-09: Boo is the agent/bot brand on Gloop and Kairmel; each tool is a Boo add-on. 'Comma' is only the engine name behind Boo Teams."
   }
 }
