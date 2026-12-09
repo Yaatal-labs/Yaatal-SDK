@@ -21,6 +21,7 @@
   --bronze: #a8743a;
   --live: #0b7a4f;
   --live-ink: #5fd49a;
+  --on-accent: #ffffff;
   --display: "Geist Variable","Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
   --sans: "Geist Variable","Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono: "Geist Mono Variable","Geist Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
@@ -54,5 +55,6 @@
   --bronze: #c48a4a;
   --live: #2fae76;
   --live-ink: #5fd49a;
+  --on-accent: #ffffff;
   color-scheme: dark;
 }
