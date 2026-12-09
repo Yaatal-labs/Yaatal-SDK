@@ -54,14 +54,17 @@
     "./types": {
       "types": "./dist/types.d.ts",
       "import": "./dist/types.js"
-    }
+    },
+    "./brand.json": "./brand/brand.json",
+    "./brand.css": "./brand/brand.css"
   },
   "files": [
     "dist",
     "src",
     "README.md",
     "docs",
-    "LICENSE-MIT"
+    "LICENSE-MIT",
+    "brand"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -73,10 +76,11 @@
     "test:unit": "node --test test/engine-catchup.test.mjs test/commerce.test.mjs test/server.test.mjs test/engine-routes.test.mjs",
     "example:node-smoke": "node ./examples/node-smoke.mjs",
     "check": "npm run test:contracts && npm run build && npm run test:cli && npm run test:pispi && npm run test:unit && npm run test:pack-install",
-    "test": "npm run test:contracts && npm run build && npm run test:cli && npm run test:pispi && npm run test:unit",
+    "test": "node scripts/brand-css.mjs --check && npm run test:contracts && npm run build && npm run test:cli && npm run test:pispi && npm run test:unit",
     "prepublishOnly": "npm run test:contracts && npm run build && npm run test:cli && npm run test:pispi && npm run test:unit && npm run test:pack-install",
     "generate:manifest": "node ./scripts/generate-tool-manifest.mjs",
-    "mcp:start": "node ./scripts/mcp-server.mjs"
+    "mcp:start": "node ./scripts/mcp-server.mjs",
+    "brand": "node scripts/brand-css.mjs"
   },
   "devDependencies": {
     "typescript": "^5.9.3"
