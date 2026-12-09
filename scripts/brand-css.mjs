@@ -1,21 +1,16 @@
-// Writes brand/brand.css from brand/brand.json (the one place colours/fonts live). `--check` fails if out of date.
+// Writes brand/brand.css from brand/brand.json (the one place colours, fonts and shape live).
+// Variable names are Gloop's design-system tokens (--accent, --ink, --paper ...). `--check` fails if stale.
 import { readFileSync, writeFileSync } from 'node:fs';
 const b = JSON.parse(readFileSync(new URL('../brand/brand.json', import.meta.url)));
-const vars = (o) => Object.entries(o).map(([k, v]) => `  --brand-${k}: ${v};`).join('\n');
-const dark = vars(b.colors.dark).replace(/\n/g, '\n  ');
+const vars = (o, pad = '  ') => Object.entries(o).map(([k, v]) => `${pad}--${k}: ${v};`).join('\n');
 const css = `/* Generated from brand.json by scripts/brand-css.mjs. Do not edit by hand. */
 :root {
 ${vars(b.colors.light)}
-  --brand-font-sans: ${b.fonts.sans};
-  --brand-font-mono: ${b.fonts.mono};
+${vars(b.fonts)}
+${vars(b.shape)}
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-  ${dark}
-    color-scheme: dark;
-  }
-}
+/* Dark values apply only where a page opts in with data-theme="dark". */
 :root[data-theme="dark"] {
 ${vars(b.colors.dark)}
   color-scheme: dark;

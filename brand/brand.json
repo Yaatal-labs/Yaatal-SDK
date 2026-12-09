@@ -1,5 +1,5 @@
 {
-  "$comment": "Single source of the umbrella brand. Kairmel, the Kairmel shell app and (later) Gloop read this. Rebrand = edit this file, run `npm run brand`, bump the pin.",
+  "$comment": "Single source of the umbrella brand, in Gloop's design-system token names (founder 12-09: Gloop system + Kairmel crimson / Boo palette). Kairmel, the Kairmel shell and Gloop read this. Rebrand = edit this file, run `npm run brand`, bump the pin.",
   "name": "Kairmel",
   "mascot": "Boo",
   "domains": {
@@ -9,21 +9,64 @@
     "commaApi": "comma-api.kairmel.com",
     "commaAdmin": "comma-admin.kairmel.com"
   },
-  "fonts": { "sans": "Geist, Inter, system-ui, sans-serif", "mono": "Geist Mono, ui-monospace, monospace" },
+  "fonts": {
+    "display": "\"Geist Variable\",\"Geist\",system-ui,-apple-system,\"Segoe UI\",sans-serif",
+    "sans": "\"Geist Variable\",\"Geist\",system-ui,-apple-system,\"Segoe UI\",sans-serif",
+    "mono": "\"Geist Mono Variable\",\"Geist Mono\",ui-monospace,\"SFMono-Regular\",Menlo,monospace"
+  },
   "colors": {
     "light": {
-      "primary": "#a61e3d", "primary-strong": "#7a2232", "primary-tint": "#f6e7ea",
-      "sand": "#e6d3b8", "sand-tint": "#f5efe6",
-      "bg": "#f5f4f2", "surface": "#ffffff", "line": "#e4dfdc",
-      "ink": "#1a1514", "ink-2": "#6e6866", "ink-3": "#9a9390",
-      "on-primary": "#ffffff", "charcoal": "#2e2a28", "bronze": "#a8743a"
+      "paper": "#ffffff",
+      "paper-2": "#f6f3f1",
+      "white": "#ffffff",
+      "ink": "#1a1514",
+      "ink-2": "#231c1b",
+      "ink-3": "#2e2625",
+      "text": "#1a1514",
+      "muted": "#6e6866",
+      "hair": "#e8e2df",
+      "hair-ink": "#3a3130",
+      "on-ink": "#f6f3f1",
+      "on-ink-muted": "#b3aba8",
+      "accent": "#a61e3d",
+      "accent-strong": "#7a2232",
+      "accent-text": "#8f1a35",
+      "accent-tint": "#f6e7ea",
+      "sand": "#e6d3b8",
+      "sand-tint": "#f5efe6",
+      "bronze": "#a8743a",
+      "live": "#0b7a4f",
+      "live-ink": "#5fd49a"
     },
     "dark": {
-      "primary": "#e5476a", "primary-strong": "#c2364f", "primary-tint": "#3a1820",
-      "sand": "#c9b79c", "sand-tint": "#2a2420",
-      "bg": "#1a1514", "surface": "#221c1b", "line": "#3a3331",
-      "ink": "#efebe8", "ink-2": "#a8a19e", "ink-3": "#7d7572",
-      "on-primary": "#1a1514", "charcoal": "#2e2a28", "bronze": "#c48a4a"
+      "paper": "#1a1514",
+      "paper-2": "#221c1b",
+      "white": "#ffffff",
+      "ink": "#0f0c0b",
+      "ink-2": "#1a1514",
+      "ink-3": "#2e2625",
+      "text": "#efebe8",
+      "muted": "#a8a19e",
+      "hair": "#3a3331",
+      "hair-ink": "#3a3130",
+      "on-ink": "#f6f3f1",
+      "on-ink-muted": "#b3aba8",
+      "accent": "#e5476a",
+      "accent-strong": "#c2364f",
+      "accent-text": "#f0839b",
+      "accent-tint": "#3a1820",
+      "sand": "#c9b79c",
+      "sand-tint": "#2a2420",
+      "bronze": "#c48a4a",
+      "live": "#2fae76",
+      "live-ink": "#5fd49a"
     }
+  },
+  "shape": {
+    "r-sm": "10px",
+    "r": "18px",
+    "r-lg": "28px",
+    "shadow": "0 1px 2px rgb(26 21 20 / .04),0 8px 24px -12px rgb(26 21 20 / .12)",
+    "ease": "cubic-bezier(.2,.7,.1,1)"
   }
 }
