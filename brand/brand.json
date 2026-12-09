@@ -35,7 +35,8 @@
       "sand-tint": "#f5efe6",
       "bronze": "#a8743a",
       "live": "#0b7a4f",
-      "live-ink": "#5fd49a"
+      "live-ink": "#5fd49a",
+      "on-accent": "#ffffff"
     },
     "dark": {
       "paper": "#1a1514",
@@ -58,7 +59,8 @@
       "sand-tint": "#2a2420",
       "bronze": "#c48a4a",
       "live": "#2fae76",
-      "live-ink": "#5fd49a"
+      "live-ink": "#5fd49a",
+      "on-accent": "#ffffff"
     }
   },
   "shape": {
