@@ -1,0 +1,56 @@
+/* Generated from brand.json by scripts/brand-css.mjs. Do not edit by hand. */
+:root {
+  --brand-primary: #a61e3d;
+  --brand-primary-strong: #7a2232;
+  --brand-primary-tint: #f6e7ea;
+  --brand-sand: #e6d3b8;
+  --brand-sand-tint: #f5efe6;
+  --brand-bg: #f5f4f2;
+  --brand-surface: #ffffff;
+  --brand-line: #e4dfdc;
+  --brand-ink: #1a1514;
+  --brand-ink-2: #6e6866;
+  --brand-ink-3: #9a9390;
+  --brand-on-primary: #ffffff;
+  --brand-charcoal: #2e2a28;
+  --brand-bronze: #a8743a;
+  --brand-font-sans: Geist, Inter, system-ui, sans-serif;
+  --brand-font-mono: Geist Mono, ui-monospace, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --brand-primary: #e5476a;
+    --brand-primary-strong: #c2364f;
+    --brand-primary-tint: #3a1820;
+    --brand-sand: #c9b79c;
+    --brand-sand-tint: #2a2420;
+    --brand-bg: #1a1514;
+    --brand-surface: #221c1b;
+    --brand-line: #3a3331;
+    --brand-ink: #efebe8;
+    --brand-ink-2: #a8a19e;
+    --brand-ink-3: #7d7572;
+    --brand-on-primary: #1a1514;
+    --brand-charcoal: #2e2a28;
+    --brand-bronze: #c48a4a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --brand-primary: #e5476a;
+  --brand-primary-strong: #c2364f;
+  --brand-primary-tint: #3a1820;
+  --brand-sand: #c9b79c;
+  --brand-sand-tint: #2a2420;
+  --brand-bg: #1a1514;
+  --brand-surface: #221c1b;
+  --brand-line: #3a3331;
+  --brand-ink: #efebe8;
+  --brand-ink-2: #a8a19e;
+  --brand-ink-3: #7d7572;
+  --brand-on-primary: #1a1514;
+  --brand-charcoal: #2e2a28;
+  --brand-bronze: #c48a4a;
+  color-scheme: dark;
+}
