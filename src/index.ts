@@ -55,6 +55,39 @@ export {
   YaatalClient,
   type YaatalClientOptions,
 } from "./client.js";
+export {
+  canApprove,
+  canRemoveMember,
+  CONTRACTS_VERSION,
+  inScope,
+  isContractProposal,
+  proposalStatus,
+} from "./contracts.js";
+export type {
+  AccessScope,
+  BusinessOffer,
+  BusinessProfile,
+  BusinessProfileChange,
+  BusinessProfileOp,
+  ContractChanges,
+  ContractProposal,
+  ContractProposalKind,
+  Device,
+  DeviceKind,
+  DeviceLeaseChange,
+  DeviceStatus,
+  EpisodicMemory,
+  MembershipStatus,
+  MemoryScope,
+  OwnerReport,
+  PeriodicMemory,
+  SemanticMemory,
+  SemanticMemoryKind,
+  TeamInvite,
+  TeamMember,
+  TeamRole,
+  VoiceProfile,
+} from "./contracts.js";
 export { CommerceClient, SheetClient } from "./commerce.js";
 export type {
   CommerceContact,

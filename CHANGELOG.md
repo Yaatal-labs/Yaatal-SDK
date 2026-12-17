@@ -4,6 +4,19 @@ All notable SDK changes should be recorded here.
 
 Les changements importants du SDK doivent etre notes ici.
 
+## Unreleased
+
+### Added / Ajouts
+
+- Shared contract types (`@yaatal-labs/client/contracts`) for every front on the stack (Boo Teams, gloop-operator,
+  welines, YAATAL apps): team members, roles and revocable scope; devices and their owner; episodic, semantic and
+  periodic memory; voice profile; business profile and its change ops; owner report. Types only, no Engine routes yet.
+  Approvals reuse the Harness proposal flow (`ContractProposal`). Helpers: `inScope`, `canApprove`, `canRemoveMember`
+  (never the last approver), `isContractProposal`, `proposalStatus`.
+  Types de contrat partagés pour tous les fronts : équipe, rôles et accès révocable ; appareils et leur propriétaire ;
+  mémoire épisodique, sémantique et périodique ; profil vocal ; profil d'entreprise et ses changements ; rapport au
+  propriétaire. Types seulement. Les validations passent par les propositions Harness existantes.
+
 ## 0.3.0-beta.1 - 2026-11-18
 
 ### Changed / Changements
