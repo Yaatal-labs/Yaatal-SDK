@@ -164,6 +164,25 @@ const { api_key } = await kairmelAdmin.createKey(account.id, "default");
 
 `createPartnerAuth(options)` and `createKairmelAdmin(options)` take the same values explicitly.
 
+### Shared contracts (`@yaatal-labs/client/contracts`)
+
+Since 2026-12-16 this SDK is the home for the shapes every front on the stack shares: Boo Teams, gloop-operator,
+welines and the YAATAL apps. Each front stays in its own repo and imports the types from here instead of keeping its own.
+Types and small pure helpers only: the Engine has no routes for them yet, so there is no client namespace.
+
+| Area | Types |
+|---|---|
+| Team and access | `TeamMember`, `TeamRole`, `TeamInvite`, `AccessScope`, `MembershipStatus` |
+| Devices | `Device`, `DeviceKind`, `DeviceStatus`, `DeviceLeaseChange` |
+| Memory | `MemoryScope`, `EpisodicMemory`, `SemanticMemory`, `PeriodicMemory` |
+| Voice | `VoiceProfile` (matches gloop-operator `operator/voice.js`) |
+| Business profile | `BusinessProfile`, `BusinessOffer`, `BusinessProfileOp`, `BusinessProfileChange` |
+| Owner report | `OwnerReport` |
+| Approvals | `ContractProposal`, `ContractProposalKind`, `ContractChanges` (on top of the Harness proposal flow) |
+
+Helpers: `inScope`, `canApprove`, `canRemoveMember` (never removes the last approver), `isContractProposal`,
+`proposalStatus`. A change to a shared shape lands here first, then in each front.
+
 ### Kairmel API (AI billed in FCFA)
 
 One OpenAI-compatible endpoint for every model Kairmel sells, billed per token from a prepaid
@@ -503,6 +522,14 @@ Le package expose:
 Chaque app peut toujours brancher son propre service IA ; voir
 [Intégration IA externe](docs/BYO-AI-INTEGRATION.md). La connexion WhatsApp et l'API Kairmel
 sont décrites en exemple dans la partie anglaise ci-dessus.
+
+### Contrats Partagés (`@yaatal-labs/client/contracts`)
+
+Depuis le 2026-12-16, ce SDK est la maison des formes partagées par tous les fronts : Boo Teams, gloop-operator,
+welines et les apps YAATAL. Chaque front reste dans son dépôt et importe ces types d'ici. Types et petites fonctions
+pures seulement : l'Engine n'a pas encore de routes pour eux. Équipe et accès, appareils, mémoire (épisodique,
+sémantique, périodique), profil vocal, profil d'entreprise, rapport au propriétaire, et validations via les
+propositions Harness (`ContractProposal`). Un changement de forme partagée arrive ici d'abord, puis dans chaque front.
 
 ### Espace Marchand
 
