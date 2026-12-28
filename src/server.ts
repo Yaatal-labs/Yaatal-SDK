@@ -65,8 +65,11 @@ export interface PartnerAuthClient {
    * shared legacy secret is refused. The user becomes a merchant if they weren't one.
    */
   session(pid: string): Promise<PartnerSession>;
-  /** A full client signed in as that user, from `session(pid)`. */
-  asUser(pid: string): Promise<YaatalClient>;
+  /**
+   * A full client signed in as that user, from `session(pid)`. Pass `tenant` to act in a business
+   * they are staff of (Engine ENGINE_TENANCY); without it they act in their own.
+   */
+  asUser(pid: string, tenant?: string): Promise<YaatalClient>;
 }
 
 const PARTNER_PREFIX = "/api/auth/whatsapp/partner";
@@ -90,10 +93,11 @@ export function createPartnerAuth(options: PartnerAuthOptions = {}): PartnerAuth
     verify: (id, code) =>
       http.request<PartnerAuthVerified>(`${PARTNER_PREFIX}/verify`, { method: "POST", body: { id, code } }),
     session,
-    asUser: async pid =>
+    asUser: async (pid, tenant) =>
       createYaatalClient({
         baseUrl: options.baseUrl ?? getEngineApiUrl(env),
         ...(options.fetch === undefined ? {} : { fetch: options.fetch }),
+        ...(tenant === undefined ? {} : { tenant }),
         token: (await session(pid)).token,
       }),
   };
@@ -105,8 +109,54 @@ export const partnerAuth: PartnerAuthClient = {
   status: id => createPartnerAuth().status(id),
   verify: (id, code) => createPartnerAuth().verify(id, code),
   session: pid => createPartnerAuth().session(pid),
-  asUser: pid => createPartnerAuth().asUser(pid),
+  asUser: (pid, tenant) => createPartnerAuth().asUser(pid, tenant),
 };
+
+// ---------------------------------------------------------------------------------------------
+// Voice gateway (controllers/merchant.rs MerchantActor delegation)
+// ---------------------------------------------------------------------------------------------
+
+export interface VoiceGatewayEnv extends EngineRuntimeEnv {
+  VOICE_GATEWAY_SERVICE_TOKEN?: string;
+}
+
+export interface VoiceGatewayOptions {
+  /** The Engine user `pid` the call acts for (`X-Yaatal-Act-As`). */
+  actAs: string;
+  /**
+   * The business it acts in. Required by an Engine running ENGINE_TENANCY (403 `tenant required`
+   * without it), and that business must have granted the `voice_gateway` partner.
+   */
+  tenant?: string;
+  /** The service token. Also read from VOICE_GATEWAY_SERVICE_TOKEN. Server-side only. */
+  token?: string;
+  baseUrl?: string;
+  fetch?: FetchLike;
+  env?: VoiceGatewayEnv;
+}
+
+/**
+ * A client for the trusted voice gateway acting for one merchant. Only the merchant read routes
+ * and the proposal routes accept it (`client.merchant`, not the dashboard); confirmations it makes
+ * are recorded as said by voice.
+ */
+export function createVoiceGatewayClient(options: VoiceGatewayOptions): YaatalClient {
+  const env = options.env ?? runtimeEnv<VoiceGatewayEnv>();
+  const token = options.token ?? env.VOICE_GATEWAY_SERVICE_TOKEN;
+  if (!token) {
+    throw new Error("createVoiceGatewayClient needs the service token: token or VOICE_GATEWAY_SERVICE_TOKEN.");
+  }
+  if (!options.actAs) {
+    throw new Error("createVoiceGatewayClient needs actAs, the Engine user pid it acts for.");
+  }
+  return createYaatalClient({
+    baseUrl: options.baseUrl ?? getEngineApiUrl(env),
+    ...(options.fetch === undefined ? {} : { fetch: options.fetch }),
+    ...(options.tenant === undefined ? {} : { tenant: options.tenant }),
+    token,
+    headers: { "X-Yaatal-Act-As": options.actAs },
+  });
+}
 
 // ---------------------------------------------------------------------------------------------
 // Kairmel admin (token gateway: apps/token-gateway/src/index.ts)

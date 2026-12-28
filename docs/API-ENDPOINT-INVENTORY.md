@@ -79,6 +79,19 @@ the custom health route is listed below as `/health`.
 | Merchant | `GET` | `/api/merchant/dashboard` | JWT merchant profile | Engine-only | Covered |
 | Merchant | `GET` | `/api/merchant/products` | JWT merchant profile | Engine-only | Covered |
 | Merchant | `GET` | `/api/merchant/orders` | JWT merchant profile | Engine-only | Covered |
+| Merchant | `GET` | `/api/merchant/brief` | JWT, or member via `X-Yaatal-Tenant` | SDK | Covered |
+| Merchant | `GET` | `/api/merchant/deliveries` | JWT, or member via `X-Yaatal-Tenant` | SDK | Covered |
+| Merchant | `POST` | `/api/merchant/proposals` | JWT, or member via `X-Yaatal-Tenant` | SDK | Covered |
+| Merchant | `GET` | `/api/merchant/proposals/{id}` | JWT, or member via `X-Yaatal-Tenant` | SDK | Covered |
+| Merchant | `POST` | `/api/merchant/proposals/{id}/confirm` | owner only | SDK | Covered |
+| Merchant | `POST` | `/api/merchant/proposals/{id}/decline` | owner only | SDK | Covered |
+| Tenants | `POST` | `/api/tenants` | JWT (ENGINE_TENANCY on) | SDK | Covered |
+| Tenants | `GET` | `/api/tenants` | JWT (ENGINE_TENANCY on) | SDK | Covered |
+| Tenants | `GET` | `/api/tenants/{slug}/members` | owner (ENGINE_TENANCY on) | SDK | Covered |
+| Tenants | `POST` | `/api/tenants/{slug}/members` | owner (ENGINE_TENANCY on) | SDK | Covered |
+| Tenants | `DELETE` | `/api/tenants/{slug}/members/{pid}` | owner (ENGINE_TENANCY on) | SDK | Covered |
+| Tenants | `PUT` | `/api/tenants/{slug}/partners/{name}` | owner (ENGINE_TENANCY on) | SDK | Covered |
+| Tenants | `DELETE` | `/api/tenants/{slug}/partners/{name}` | owner (ENGINE_TENANCY on) | SDK | Covered |
 | Feed | `GET` | `/api/feed` | JWT | Engine-only | Covered |
 | Posts | `POST` | `/api/posts` | JWT author | Engine-only | Covered |
 | Posts | `GET` | `/api/posts` | public | Engine-only | Covered |

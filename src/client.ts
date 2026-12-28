@@ -17,6 +17,7 @@ import { OrdersClient } from "./orders.js";
 import { ProductsClient } from "./products.js";
 import { SearchClient } from "./search.js";
 import { SocialClient } from "./social.js";
+import { TenantsClient } from "./tenants.js";
 import { VoiceClient } from "./voice.js";
 
 export interface YaatalClientOptions {
@@ -25,6 +26,11 @@ export interface YaatalClientOptions {
   fetch?: FetchLike;
   headers?: HeadersInit;
   env?: EngineRuntimeEnv;
+  /**
+   * The business (tenant slug) every call acts in, sent as `X-Yaatal-Tenant`. Leave unset to act in
+   * the signed-in user's own business, which is all an Engine without ENGINE_TENANCY knows.
+   */
+  tenant?: string;
   /**
    * The Kairmel API (OpenAI-compatible, billed in XOF). When set, `client.inference` is available.
    * It is a separate service with its own key; see `createKairmelClient`.
@@ -59,11 +65,15 @@ export class YaatalClient {
   readonly search: SearchClient;
   readonly sheet: SheetClient;
   readonly social: SocialClient;
+  /** Businesses and who may act in them (Engine ENGINE_TENANCY). */
+  readonly tenants: TenantsClient;
   readonly voice: VoiceClient;
 
   private readonly http: EngineHttpClient;
+  private readonly options: YaatalClientOptions;
 
   constructor(options: YaatalClientOptions = {}) {
+    this.options = options;
     const httpOptions = {
       baseUrl: options.baseUrl ?? getEngineApiUrl(options.env),
     };
@@ -73,6 +83,7 @@ export class YaatalClient {
       ...(options.token === undefined ? {} : { token: options.token }),
       ...(options.fetch === undefined ? {} : { fetch: options.fetch }),
       ...(options.headers === undefined ? {} : { headers: options.headers }),
+      ...(options.tenant === undefined ? {} : { tenant: options.tenant }),
     });
 
     this.ai = new AiClient(this.http);
@@ -98,6 +109,7 @@ export class YaatalClient {
     this.search = new SearchClient(this.http);
     this.sheet = new SheetClient(this.http);
     this.social = new SocialClient(this.http);
+    this.tenants = new TenantsClient(this.http);
     this.voice = new VoiceClient(this.http);
   }
 
@@ -107,6 +119,30 @@ export class YaatalClient {
 
   clearToken(): void {
     this.http.clearToken();
+  }
+
+  /** Act in this business (tenant slug) from now on; `undefined` goes back to the user's own. */
+  setTenant(tenant: string | undefined): void {
+    this.http.setTenant(tenant);
+  }
+
+  /** The business this client acts in, if one is set. */
+  currentTenant(): string | undefined {
+    return this.http.currentTenant();
+  }
+
+  /**
+   * A separate client for one business, with the same Engine, token and options. Servers that act
+   * for several businesses use this per request, so two businesses never share a mutable setting.
+   */
+  withTenant(tenant: string | undefined): YaatalClient {
+    const token = this.http.currentToken();
+    const { tenant: _previous, token: _initialToken, ...rest } = this.options;
+    return new YaatalClient({
+      ...rest,
+      ...(token === undefined ? {} : { token }),
+      ...(tenant === undefined ? {} : { tenant }),
+    });
   }
 }
 
