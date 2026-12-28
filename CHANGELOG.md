@@ -8,6 +8,19 @@ Les changements importants du SDK doivent etre notes ici.
 
 ### Added / Ajouts
 
+- Multi-tenancy (Engine `ENGINE_TENANCY`, Engine a90506c): a client can act inside a business with `tenant`,
+  `setTenant`, `withTenant(slug)` or a per-call `tenant` (`null` drops it), which sends `X-Yaatal-Tenant`. New
+  `client.tenants` (`@yaatal-labs/client/tenants`) for create, list, members, staff and partner grants, with
+  `available()` (false when the Engine runs with tenancy off). `tenantRefusal(error)` reads the five 403 codes.
+  `client.merchant` gains `brief`, `deliveries`, `propose`, `proposal`, `confirm`, `decline`. Server-only:
+  `asUser(pid, tenant)` and `createVoiceGatewayClient` (voice service token, act-as and business).
+  `teamRoleFromTenantRole` maps owner/staff to the shared team roles. With no business set, every call is unchanged.
+  Browser apps: the Engine's CORS list does not allow `X-Yaatal-Tenant` yet, so use the header from servers only.
+  Multi-entreprise : un client peut agir dans une entreprise (`tenant`, `setTenant`, `withTenant`, ou par appel),
+  ce qui envoie `X-Yaatal-Tenant`. Nouveau `client.tenants` pour créer, lister, gérer le personnel et les partenaires.
+  `tenantRefusal` lit les refus 403. Nouvelles méthodes marchand : brief, livraisons, propositions, confirmation, refus.
+  Côté serveur seulement : `asUser(pid, tenant)` et `createVoiceGatewayClient`. Sans entreprise choisie, rien ne change.
+  Navigateur : le CORS de l'Engine n'autorise pas encore `X-Yaatal-Tenant` ; utiliser l'en-tête depuis un serveur.
 - Shared contract types (`@yaatal-labs/client/contracts`) for every front on the stack (Boo Teams, gloop-operator,
   welines, YAATAL apps): team members, roles and revocable scope; devices and their owner; episodic, semantic and
   periodic memory; voice profile; business profile and its change ops; owner report. Types only, no Engine routes yet.

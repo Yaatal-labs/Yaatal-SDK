@@ -113,6 +113,21 @@ await client.commerce.setPayoutDestination({ mobile: "+221770000000" });
 await client.commerce.updateDelivery(receiptId, { status: "shipped" }); // online orders
 ```
 
+### Businesses (Multi-Tenancy)
+
+When the Engine runs `ENGINE_TENANCY`, one person can act in a business they belong to. Staff read and
+propose; only the owner confirms. With no business set, calls behave exactly as before. The Engine's CORS
+list does not allow `X-Yaatal-Tenant` yet, so send it from servers only for now.
+
+```ts
+if (await client.tenants.available()) {
+  const shop = client.withTenant("awa-couture"); // separate client, same token
+  const brief = await shop.merchant.brief();
+  const p = await shop.merchant.propose("produit.stock", { product_id: productId, stock: 12 });
+  // staff: confirm answers 403 "owner approval required" (see tenantRefusal)
+}
+```
+
 ### Live Selling
 
 Start a live, pin a product with a keyword, then end the session. Starting takes no input and
@@ -543,6 +558,12 @@ const orders = await client.merchant.orders({ page: 1, per_page: 20 });
 await client.commerce.setPayoutDestination({ mobile: "+221770000000" });
 await client.commerce.updateDelivery(receiptId, { status: "shipped" });
 ```
+
+### Entreprises (Multi-Entreprise)
+
+Quand l'Engine tourne avec `ENGINE_TENANCY`, une personne agit dans une entreprise dont elle est membre
+(`client.withTenant("slug")`). Le personnel lit et propose ; seul le propriétaire confirme. Sans entreprise
+choisie, rien ne change. Le CORS de l'Engine n'autorise pas encore `X-Yaatal-Tenant` : l'envoyer depuis un serveur.
 
 ### Vente En Direct
 

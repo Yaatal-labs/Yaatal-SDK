@@ -10,13 +10,23 @@ export interface RequestOptions {
   /** Sent as-is instead of a JSON body (audio uploads). Set its Content-Type in `headers`. */
   rawBody?: BodyInit;
   headers?: HeadersInit;
+  /**
+   * The business this one call acts in (`X-Yaatal-Tenant`), overriding the client's. `null` sends
+   * none, as the `/api/tenants` routes do.
+   */
+  tenant?: string | null;
 }
+
+/** The header that names the business (tenant) a call acts in, when the Engine runs ENGINE_TENANCY. */
+export const TENANT_HEADER = "X-Yaatal-Tenant";
 
 export interface EngineHttpClientOptions {
   baseUrl: string;
   token?: string | undefined;
   fetch?: FetchLike | undefined;
   headers?: HeadersInit | undefined;
+  /** The business slug sent as `X-Yaatal-Tenant` on every call. Leave unset for the caller's own. */
+  tenant?: string | undefined;
 }
 
 export class YaatalApiError extends Error {
@@ -36,12 +46,35 @@ export class EngineHttpClient {
   private readonly fetchImpl: FetchLike;
   private readonly defaultHeaders: HeadersInit | undefined;
   private token: string | undefined;
+  private tenant: string | undefined;
 
   constructor(options: EngineHttpClientOptions) {
     this.baseUrl = options.baseUrl.replace(/\/+$/, "");
     this.fetchImpl = options.fetch ?? globalThis.fetch.bind(globalThis);
     this.defaultHeaders = options.headers;
     this.token = options.token;
+    this.tenant = options.tenant || undefined;
+  }
+
+  /** Act in this business from now on; `undefined` goes back to the caller's own. */
+  setTenant(tenant: string | undefined): void {
+    this.tenant = tenant || undefined;
+  }
+
+  /** The business slug this client sends, if any. */
+  currentTenant(): string | undefined {
+    return this.tenant;
+  }
+
+  /** A copy that acts in another business, sharing everything else. Nothing is shared afterwards. */
+  withTenant(tenant: string | undefined): EngineHttpClient {
+    return new EngineHttpClient({
+      baseUrl: this.baseUrl,
+      fetch: this.fetchImpl,
+      headers: this.defaultHeaders,
+      token: this.token,
+      tenant,
+    });
   }
 
   setToken(token: string): void {
@@ -64,6 +97,13 @@ export class EngineHttpClient {
     const token = options.auth === false ? undefined : (options.token ?? this.token);
     if (token) {
       headers.set("Authorization", `Bearer ${token}`);
+    }
+
+    const tenant = options.tenant === undefined ? this.tenant : options.tenant;
+    if (tenant) {
+      headers.set(TENANT_HEADER, tenant);
+    } else {
+      headers.delete(TENANT_HEADER);
     }
 
     const requestInit: RequestInit = {

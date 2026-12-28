@@ -51,6 +51,10 @@
       "types": "./dist/merchant.d.ts",
       "import": "./dist/merchant.js"
     },
+    "./tenants": {
+      "types": "./dist/tenants.d.ts",
+      "import": "./dist/tenants.js"
+    },
     "./contracts": {
       "types": "./dist/contracts.d.ts",
       "import": "./dist/contracts.js"
@@ -77,7 +81,7 @@
     "test:cli": "node ./scripts/cli-smoke.mjs",
     "test:pispi": "node ./scripts/pispi-smoke.mjs",
     "test:pack-install": "node ./scripts/pack-install-smoke.mjs",
-    "test:unit": "node --test test/engine-catchup.test.mjs test/commerce.test.mjs test/server.test.mjs test/engine-routes.test.mjs test/contracts.test.mjs",
+    "test:unit": "node --test test/engine-catchup.test.mjs test/commerce.test.mjs test/server.test.mjs test/engine-routes.test.mjs test/contracts.test.mjs test/tenants.test.mjs test/tenancy-live.test.mjs",
     "example:node-smoke": "node ./examples/node-smoke.mjs",
     "check": "npm run test:contracts && npm run build && npm run test:cli && npm run test:pispi && npm run test:unit && npm run test:pack-install",
     "test": "node scripts/brand-css.mjs --check && npm run test:contracts && npm run build && npm run test:cli && npm run test:pispi && npm run test:unit",

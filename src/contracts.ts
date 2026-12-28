@@ -52,6 +52,14 @@ export function canApprove(member: TeamMember, biz: string): boolean {
   return member.status === "active" && member.role === "approver" && inScope(member.scope, biz);
 }
 
+/**
+ * The team role for an Engine business role (`@yaatal-labs/client/tenants`). The Engine has no
+ * viewer yet, and a partner is a service, not a team member, so it maps to nothing.
+ */
+export function teamRoleFromTenantRole(role: "owner" | "staff" | "partner"): TeamRole | undefined {
+  return role === "owner" ? "approver" : role === "staff" ? "staff" : undefined;
+}
+
 /** The operator's /remove rule: a team never loses its last active approver. */
 export function canRemoveMember(members: TeamMember[], userId: string): boolean {
   const target = members.find((m) => m.user_id === userId && m.status !== "removed");

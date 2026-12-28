@@ -60,6 +60,7 @@ export {
   canRemoveMember,
   CONTRACTS_VERSION,
   inScope,
+  teamRoleFromTenantRole,
   isContractProposal,
   proposalStatus,
 } from "./contracts.js";
@@ -136,7 +137,7 @@ export type {
   ListProposalsParams,
   ProposalStatus,
 } from "./harness.js";
-export { YaatalApiError, type FetchLike } from "./http.js";
+export { TENANT_HEADER, YaatalApiError, type FetchLike } from "./http.js";
 export { createKairmelClient, KairmelClient, KairmelApiError } from "./inference.js";
 export type {
   Balance,
@@ -178,7 +179,17 @@ export type {
   StartedLiveSession,
 } from "./live-sessions.js";
 export { MerchantClient } from "./merchant.js";
-export type { MerchantDashboard } from "./merchant.js";
+export type {
+  ConfirmationChannel,
+  MerchantBrief,
+  MerchantDeliveriesParams,
+  MerchantDashboard,
+  MerchantProposal,
+  MerchantProposalStatus,
+  MerchantProposalTool,
+  MerchantSale,
+  MerchantSaleList,
+} from "./merchant.js";
 export { NotificationsClient } from "./notifications.js";
 export type {
   ListNotificationsParams,
@@ -233,6 +244,8 @@ export type {
 } from "./search.js";
 export { SocialClient } from "./social.js";
 export type { ListSocialEventsParams, SocialEvent } from "./social.js";
+export { TenantsClient, tenantRefusal } from "./tenants.js";
+export type { CreateTenantRequest, Tenant, TenantMember, TenantRefusal, TenantRole } from "./tenants.js";
 export type { JsonObject, JsonValue } from "./types.js";
 export { VoiceClient } from "./voice.js";
 export type { TranscribeOptions, TranscriptionResponse } from "./voice.js";
